@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Registrasi Mahasiswa - Bootstrap</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1341b4;
+      --accent: #06b6d4;
+      --bg: #f0f4ff;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --border: #d1dafb;
+      --success: #059669;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, #c7d7fd88 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, #a5f3fc55 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 60%, var(--accent) 100%);
+      border-radius: 20px 20px 0 0;
+      padding: 2.2rem 2.5rem 2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .header-card::before {
+      content: '';
+      position: absolute;
+      right: 60px;
+      top: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .header-card .badge-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .header-card h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .header-card p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin: 0;
+    }
+
+    /* Main Form Card */
+    .main-card {
+      background: var(--card-bg);
+      border-radius: 0 0 20px 20px;
+      padding: 2.5rem 2.5rem 2rem;
+      box-shadow: 0 20px 60px rgba(26,86,219,0.10), 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    /* Section Dividers */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Form Controls */
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control,
+    .form-select {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #111827;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
+      outline: none;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .input-group-text {
+      background: #f3f6ff;
+      border: 1.5px solid var(--border);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Radio & Check */
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .form-check-input:focus {
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.14);
+    }
+
+    .form-check-label {
+      font-size: 0.88rem;
+      color: #374151;
+    }
+
+    /* Range */
+    .form-range::-webkit-slider-thumb {
+      background: var(--primary);
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      width: 100%;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      box-shadow: 0 4px 20px rgba(26,86,219,0.3);
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(26,86,219,0.38);
+      opacity: 0.95;
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    /* Success Alert */
+    .alert-success-custom {
+      background: #d1fae5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      color: var(--success);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .alert-success-custom.show {
+      display: flex;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress {
+      height: 6px;
+      border-radius: 50px;
+      background: #e5e7eb;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+
+    /* Semester Range Label */
+    #semesterVal {
+      display: inline-block;
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .header-card { padding: 1.5rem 1.2rem; }
+      .main-card { padding: 1.5rem 1.2rem; }
+      .header-card h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-wrapper">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="badge-tag"><i class="bi bi-mortarboard-fill me-1"></i>Universitas Nusantara</div>
+    <h1><i class="bi bi-person-vcard me-2"></i>Form Registrasi Mahasiswa</h1>
+    <p>Lengkapi data diri Anda dengan benar dan teliti</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="main-card">
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">Kelengkapan Form: <span id="progressPct">0%</span></div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <form id="registrasiForm" novalidate>
+
+      <!-- DATA PRIBADI -->
+      <div class="section-label"><i class="bi bi-person-fill"></i> Data Pribadi</div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="namaDepan">Nama Depan <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="namaDepan" placeholder="Contoh: Budi" required/>
+            <div class="invalid-feedback">Nama depan wajib diisi.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="namaBelakang">Nama Belakang <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="namaBelakang" placeholder="Contoh: Santoso" required/>
+            <div class="invalid-feedback">Nama belakang wajib diisi.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="nim">NIM <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+            <input type="text" class="form-control" id="nim" placeholder="Contoh: 2024010001" required pattern="\d{10}"/>
+            <div class="invalid-feedback">NIM harus 10 digit angka.</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="tanggalLahir">Tanggal Lahir <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+            <input type="date" class="form-control" id="tanggalLahir" required/>
+            <div class="invalid-feedback">Tanggal lahir wajib diisi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jenis Kelamin -->
+      <div class="mb-3">
+        <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+        <div class="d-flex gap-4">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="jenisKelamin" id="laki" value="Laki-laki" required/>
+            <label class="form-check-label" for="laki"><i class="bi bi-gender-male text-primary me-1"></i>Laki-laki</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="jenisKelamin" id="perempuan" value="Perempuan"/>
+            <label class="form-check-label" for="perempuan"><i class="bi bi-gender-female text-danger me-1"></i>Perempuan</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="section-label mt-4"><i class="bi bi-envelope-fill"></i> Informasi Kontak</div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-7">
+          <label class="form-label" for="email">Email <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" id="email" placeholder="nama@email.com" required/>
+            <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="noHp">No. HP <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-phone"></i></span>
+            <input type="tel" class="form-control" id="noHp" placeholder="08xxxxxxxxxx" required pattern="0\d{9,12}"/>
+            <div class="invalid-feedback">Format HP tidak valid.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="alamat">Alamat Lengkap</label>
+        <textarea class="form-control" id="alamat" rows="3" placeholder="Jl. Contoh No. 1, Kota, Provinsi"></textarea>
+      </div>
+
+      <!-- AKADEMIK -->
+      <div class="section-label mt-4"><i class="bi bi-book-fill"></i> Data Akademik</div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="prodi">Program Studi <span class="text-danger">*</span></label>
+          <select class="form-select" id="prodi" required>
+            <option value="" disabled selected>-- Pilih Prodi --</option>
+            <option>Teknik Informatika</option>
+            <option>Sistem Informasi</option>
+            <option>Ilmu Komputer</option>
+            <option>Teknik Elektro</option>
+            <option>Manajemen</option>
+            <option>Akuntansi</option>
+          </select>
+          <div class="invalid-feedback">Program studi wajib dipilih.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="angkatan">Tahun Angkatan <span class="text-danger">*</span></label>
+          <select class="form-select" id="angkatan" required>
+            <option value="" disabled selected>-- Pilih Angkatan --</option>
+            <option>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+            <option>2022</option>
+            <option>2021</option>
+          </select>
+          <div class="invalid-feedback">Angkatan wajib dipilih.</div>
+        </div>
+      </div>
+
+      <!-- Semester Slider -->
+      <div class="mb-3">
+        <label class="form-label" for="semester">
+          Semester Saat Ini: <span id="semesterVal">1</span>
+        </label>
+        <input type="range" class="form-range" id="semester" min="1" max="14" value="1"/>
+        <div class="d-flex justify-content-between" style="font-size:0.72rem; color:var(--muted); margin-top:2px;">
+          <span>1</span><span>7</span><span>14</span>
+        </div>
+      </div>
+
+      <!-- Hobi / Minat -->
+      <div class="mb-3">
+        <label class="form-label">Minat & Keahlian</label>
+        <div class="row g-2">
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c1" value="Web Development"/>
+              <label class="form-check-label" for="c1">Web Development</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c2" value="Mobile Dev"/>
+              <label class="form-check-label" for="c2">Mobile Development</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c3" value="Data Science"/>
+              <label class="form-check-label" for="c3">Data Science</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c4" value="UI/UX Design"/>
+              <label class="form-check-label" for="c4">UI/UX Design</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c5" value="Cybersecurity"/>
+              <label class="form-check-label" for="c5">Cybersecurity</label>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="c6" value="AI/ML"/>
+              <label class="form-check-label" for="c6">AI / Machine Learning</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Foto -->
+      <div class="mb-3">
+        <label class="form-label" for="foto">Upload Foto (opsional)</label>
+        <input type="file" class="form-control" id="foto" accept="image/*"/>
+        <div class="form-text text-muted" style="font-size:0.78rem;">Format: JPG, PNG. Maksimal 2MB.</div>
+      </div>
+
+      <!-- Persetujuan -->
+      <div class="mb-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="setuju" required/>
+          <label class="form-check-label" for="setuju" style="font-size:0.87rem;">
+            Saya menyatakan data yang diisi adalah <strong>benar</strong> dan menyetujui
+            <a href="#" class="text-primary">syarat & ketentuan</a> yang berlaku.
+          </label>
+          <div class="invalid-feedback">Anda harus menyetujui pernyataan ini.</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex gap-3">
+        <button type="reset" class="btn-reset flex-shrink-0" onclick="resetForm()">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+        </button>
+        <button type="submit" class="btn-submit">
+          <i class="bi bi-send-fill me-2"></i>Kirim Registrasi
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div class="alert-success-custom" id="successMsg">
+        <i class="bi bi-check-circle-fill fs-5"></i>
+        <span>Registrasi berhasil dikirim! Kami akan menghubungi Anda segera.</span>
+      </div>
+
+    </form>
+  </div><!-- /main-card -->
+
+</div><!-- /form-wrapper -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Semester slider
+  const semSlider = document.getElementById('semester');
+  const semVal    = document.getElementById('semesterVal');
+  semSlider.addEventListener('input', () => { semVal.textContent = semSlider.value; });
+
+  // Progress bar
+  const requiredFields = ['namaDepan','namaBelakang','nim','tanggalLahir','email','noHp','prodi','angkatan','setuju'];
+  const radioGroup = 'jenisKelamin';
+
+  function calcProgress() {
+    let filled = 0;
+    requiredFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') { if (el.checked) filled++; }
+      else if (el.value.trim()) filled++;
+    });
+    // radio
+    if (document.querySelector(`input[name="${radioGroup}"]:checked`)) filled++;
+    const total = requiredFields.length + 1;
+    const pct = Math.round((filled / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  document.querySelectorAll('input,select,textarea').forEach(el => {
+    el.addEventListener('input', calcProgress);
+    el.addEventListener('change', calcProgress);
+  });
+
+  // Form submit
+  document.getElementById('registrasiForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    this.classList.add('was-validated');
+    if (this.checkValidity()) {
+      document.getElementById('successMsg').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  function resetForm() {
+    document.getElementById('registrasiForm').classList.remove('was-validated');
+    document.getElementById('successMsg').classList.remove('show');
+    semVal.textContent = '1';
+    calcProgress();
+  }
+</script>
+
+</body>
+</html>
